@@ -2,6 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="barra_superior">#BAD6FF</color>
-    <color name="botones">#C1BAFF</color>
+    <color name="barra_superior">#cb997e</color>
+    <color name="botones">#ddbea9</color>
+    <color name="fondo_texto">#b7b7a4</color>
 </resources>

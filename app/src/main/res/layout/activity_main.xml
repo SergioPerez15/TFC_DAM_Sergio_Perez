@@ -18,11 +18,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/verónica"
-            android:textSize="24dp" />
+            android:textSize="30dp" />
     </LinearLayout>
 
     <EditText
         android:id="@+id/correo_electronico"
+        android:inputType="textEmailAddress"
+        android:background="@drawable/fondo_login"
+        android:drawableLeft="@drawable/icon_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
@@ -38,9 +41,24 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
+        android:background="@drawable/fondo_login"
+        android:drawableLeft="@drawable/icon_pass"
         android:gravity="center"
         android:hint="Contraseña"
-        app:layout_constraintTop_toBottomOf="@id/correo_electronico"/>
+        android:inputType="textPassword"
+        app:layout_constraintTop_toBottomOf="@id/correo_electronico"
+        tools:layout_editor_absoluteX="20dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="recordar mi contraseña"
+        android:textColor="@color/black"
+        android:textSize="16dp"
+        app:layout_constraintEnd_toEndOf="@+id/campocontraseña"
+        app:layout_constraintTop_toBottomOf="@+id/campocontraseña"
+        />
 
     <Button
         android:id="@+id/boton_iniciar_sesion"

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/Asignatura"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Asignatura"/>
+
+        <EditText
+            android:id="@+id/Descripión"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Descripción"
+            android:minLines="3"
+            android:gravity="top"/>
+        <EditText
+            android:id="@+id/Tutor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tutor"/>
+        <EditText
+            android:id="@+id/TelefonoTutor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Teléfono del tutor"
+            android:inputType="phone"/>
+
+        <Button
+            android:id="@+id/btnGuardar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/botones"
+            android:textColor="@color/black"/>
+    </LinearLayout>
+
+</ScrollView>

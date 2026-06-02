@@ -12,6 +12,33 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TFG_UAX_SERGIO_PEREZ_2026">
         <activity
+            android:name=".AlumnoTareasFragment"
+            android:exported="false" />
+        <activity
+            android:name=".AlumnoInformesFragment"
+            android:exported="false" />
+        <activity
+            android:name=".TareaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ExamenActivity"
+            android:exported="false" />
+        <activity
+            android:name=".IncidenciaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AlumnoIncidenciasFragment"
+            android:exported="false" />
+        <activity
+            android:name=".AlumnoExamenesFragment"
+            android:exported="false" />
+        <activity
+            android:name=".AlumnoDetallesFragment"
+            android:exported="false" />
+        <activity
+            android:name=".AlumnoActivity"
+            android:exported="false" />
+        <activity
             android:name=".CursoInformesFragment"
             android:exported="false" />
         <activity

@@ -15,17 +15,16 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.tfg_uax_sergio_perez_2026.data.AppDatabase
 import com.example.tfg_uax_sergio_perez_2026.data.Examen
 import com.example.tfg_uax_sergio_perez_2026.data.ExamenAlumno
-import com.example.tfg_uax_sergio_perez_2026.databinding.FragmentCursoExamenesBinding
-import com.example.tfg_uax_sergio_perez_2026.databinding.ItemExamenBinding
+import com.example.tfg_uax_sergio_perez_2026.databinding.ActivityCursoExamenesFragmentBinding
+import com.example.tfg_uax_sergio_perez_2026.databinding.ItemExamenTareaBinding
 import kotlinx.coroutines.launch
-import kotlin.coroutines.launch
 
 class CursoExamenesFragment : Fragment() {
 
-    private var _binding: activity_curso_examenes_fragment? = null
+    private var _binding: ActivityCursoExamenesFragmentBinding? = null
     private val binding get() = _binding!!
     private lateinit var db: AppDatabase
-    private cursoId: Int = -1
+    private var cursoId: Int = -1
     private val examenesSeleccionados = mutableListOf<Examen>()
 
     override fun onCreateView(
@@ -33,7 +32,7 @@ class CursoExamenesFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        _binding = activity_curso_examenes_fragment.inflate(inflater, container, false)
+        _binding = ActivityCursoExamenesFragmentBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -45,7 +44,7 @@ class CursoExamenesFragment : Fragment() {
         binding.rvExamenes.layoutManager = LinearLayoutManager(requireContext())
 
         //botón para abrir el dialogo de creación de examen
-        binding.btnAñadirExamen.setOnClickListener { showAddExamenDialog() }
+        binding.btnAnadirExamen.setOnClickListener { showAddExamenDialog() }
 
         //botón para borrar los examenes seleccionados
         binding.btnEliminarExamen.setOnClickListener { deleteSelectedExamenes() }
@@ -77,7 +76,7 @@ class CursoExamenesFragment : Fragment() {
     // Muestra un dialogo para crear un examen y lo sincroniza con todos los alumnos
 
     private fun showAddExamenDialog() {
-        val coontext = requireContext()
+        val context = requireContext()
         val layout = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(50, 20, 50, 20)
@@ -148,19 +147,19 @@ class CursoExamenesFragment : Fragment() {
         private val onCheck: (Examen, Boolean) -> Unit)
         : RecyclerView.Adapter<ExamenAdapter.ViewHolder>(){
 
-            class ViewHolder(val binding: ItemExamenBinding) : RecyclerView.ViewHolder(binding.root)
+            class ViewHolder(val binding: ItemExamenTareaBinding) : RecyclerView.ViewHolder(binding.root)
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            val b = ItemExamenBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            val b = ItemExamenTareaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             return ViewHolder(b)
         }
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val examen = examenes[position]
-            holder.binding.rvTitulo.text = examen.titulo
-            holder.binding.rvFecha.text = examen.fecha
-            holder.binding.checkBox.setOnCheckedChangeListener(null)
-            holder.binding.checkBox.isChecked = false
-            holder.binding.checkBoc.setOnCheckedChangeListener { _, isChecked -> onCheck(examen, isChecked) }
+            holder.binding.tvTitulo.text = examen.titulo
+            holder.binding.tvFecha.text = examen.fecha
+            holder.binding.checkbox.setOnCheckedChangeListener(null)
+            holder.binding.checkbox.isChecked = false
+            holder.binding.checkbox.setOnCheckedChangeListener { _, isChecked -> onCheck(examen, isChecked) }
             holder.binding.root.setOnClickListener { onClick(examen) }
         }
         override fun getItemCount() = examenes.size
@@ -168,8 +167,8 @@ class CursoExamenesFragment : Fragment() {
         }
 
     companion object{
-        private const val ARG_COURSE_ID = "curso_id"
-        fun newInstance(cursoId: Int): CursoExamenesFragment().apply {
+        private const val ARG_CURSO_ID = "curso_id"
+        fun newInstance(cursoId: Int)= CursoExamenesFragment().apply {
             arguments = Bundle().apply { putInt(ARG_CURSO_ID, cursoId) }
         }
     }

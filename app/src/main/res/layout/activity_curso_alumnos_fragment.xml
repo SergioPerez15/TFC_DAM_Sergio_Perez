@@ -8,14 +8,16 @@
     tools:context=".CursoAlumnosFragment">
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAlumnos"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnAñadirAlumno"
+        app:layout_constraintBottom_toTopOf="@+id/btnAnadirAlumno"
         app:layout_constraintTop_toTopOf="parent"
-        tools:listitem="@android:layout/simple_list_item_1"/>
+        android:layout_marginBottom="16dp"
+        tools:listitem="@android:layout/simple_list_item_1" />
 
     <Button
-        android:id="@+id/btnAñadirAlumno"
+        android:id="@+id/btnAnadirAlumno"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"

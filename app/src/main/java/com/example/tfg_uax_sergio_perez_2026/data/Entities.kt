@@ -4,25 +4,25 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
 
-@Entity(tableName = "años_escolares")
-data class AñoEscolar(
+@Entity(tableName = "anos_escolares")
+data class AnoEscolar(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val año: String,
+    val ano: String,
     val userId: String
 )
 
-@Entity( tableName = "colegios",
+@Entity(tableName = "colegios",
     foreignKeys = [ForeignKey(
-        entity = AñoEscolar::class,
+        entity = AnoEscolar::class,
         parentColumns = ["id"],
-        childColumns = ["añoId"],
+        childColumns = ["anoId"],
         onDelete = ForeignKey.CASCADE
     )]
 )
 data class Colegio(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val naombre: String,
-    val añoId: Int
+    val nombre: String,
+    val anoId: Int
 )
 
 @Entity(tableName = "cursos",
@@ -37,17 +37,18 @@ data class Curso(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val nombre: String,
     val colegioId: Int,
-    val asignatura: String ="",
-    val descripcion: String ="",
-    val tutor: String="",
-    val telefonoTutor: String="",
-    val horarioLunes: String="",
-    val horarioMartes: String="",
-    val horarioMiercoles: String="",
-    val horarioJueves: String="",
-    val horarioViernes: String=""
+    val asignatura: String = "",
+    val descripcion: String = "",
+    val tutor: String = "",
+    val telefonoTutor: String = "",
+    val horarioLunes: String = "",
+    val horarioMartes: String = "",
+    val horarioMiercoles: String = "",
+    val horarioJueves: String = "",
+    val horarioViernes: String = ""
 )
-@Entity(tableName ="alumnos",
+
+@Entity(tableName = "alumnos",
     foreignKeys = [ForeignKey(
         entity = Curso::class,
         parentColumns = ["id"],
@@ -59,15 +60,15 @@ data class Alumno(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val nombre: String,
     val cursoId: Int,
-    val detalles: String ="",
-    val nombrePadre: String="",
-    val nombreMadre: String="",
-    val metodoContacto: String="",
-    val telefonoPadres: String="",
-    val emailPadres: String=""
+    val detalles: String = "",
+    val nombrePadre: String = "",
+    val nombreMadre: String = "",
+    val metodoContacto: String = "",
+    val telefonoPadres: String = "",
+    val emailPadres: String = ""
 )
 
-@Entity(tableName ="examenes",
+@Entity(tableName = "examenes",
     foreignKeys = [ForeignKey(
         entity = Curso::class,
         parentColumns = ["id"],
@@ -80,31 +81,34 @@ data class Examen(
     val cursoId: Int,
     val fecha: String,
     val titulo: String,
-    val descripcion: String,
-
+    val descripcion: String
 )
-@Entity( tableName="examenes_alumnos",
-    foreignKeys = [ForeignKey(
-        entity= Alumno::class,
-        parentColumns = ["id"],
-        childColumns = ["alumnoId"],
-        onDelete = ForeignKey.CASCADE),
+
+@Entity(tableName = "examenes_alumnos",
+    foreignKeys = [
         ForeignKey(
-        entity= Examen::class,
-        parentColumns = ["id"],
-        childColumns = ["examenId"],
-        onDelete = ForeignKey.CASCADE)
+            entity = Alumno::class,
+            parentColumns = ["id"],
+            childColumns = ["alumnoId"],
+            onDelete = ForeignKey.CASCADE
+        ),
+        ForeignKey(
+            entity = Examen::class,
+            parentColumns = ["id"],
+            childColumns = ["examenId"],
+            onDelete = ForeignKey.CASCADE
+        )
     ]
 )
 data class ExamenAlumno(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val alumnoId: Int,
     val examenId: Int,
-    val value: Double=0.0,
+    val valor: Double = 0.0,
     val nota: Double = 0.0
 )
 
-@Entity(tableName ="tareas",
+@Entity(tableName = "tareas",
     foreignKeys = [ForeignKey(
         entity = Curso::class,
         parentColumns = ["id"],
@@ -117,19 +121,19 @@ data class Tarea(
     val cursoId: Int,
     val fecha: String,
     val titulo: String,
-    val descripcion: String,
+    val descripcion: String
 )
 
-@Entity(tableName ="tareas_alumnos",
-    foreignKeys =[
+@Entity(tableName = "tareas_alumnos",
+    foreignKeys = [
         ForeignKey(
-            entity= Alumno::class,
+            entity = Alumno::class,
             parentColumns = ["id"],
             childColumns = ["alumnoId"],
             onDelete = ForeignKey.CASCADE
         ),
         ForeignKey(
-            entity= Tarea::class,
+            entity = Tarea::class,
             parentColumns = ["id"],
             childColumns = ["tareaId"],
             onDelete = ForeignKey.CASCADE
@@ -143,16 +147,16 @@ data class TareaAlumno(
     val completada: Boolean = false
 )
 
-@Entity(tableName="incidencias",
-    foreignKeys= [
+@Entity(tableName = "incidencias",
+    foreignKeys = [
         ForeignKey(
-            entity= Curso::class,
+            entity = Curso::class,
             parentColumns = ["id"],
             childColumns = ["cursoId"],
             onDelete = ForeignKey.CASCADE
         ),
         ForeignKey(
-            entity= Alumno::class,
+            entity = Alumno::class,
             parentColumns = ["id"],
             childColumns = ["alumnoId"],
             onDelete = ForeignKey.CASCADE
@@ -168,5 +172,3 @@ data class Incidencia(
     val cursoId: Int? = null,
     val alumnoId: Int? = null
 )
-
-

@@ -14,20 +14,20 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.tfg_uax_sergio_perez_2026.data.AppDatabase
 import com.example.tfg_uax_sergio_perez_2026.data.Incidencia
-import com.example.tfg_uax_sergio_perez_2026.databinding.FragmentCursoIncidenciaBinding
-import com.example.tfg_uax_sergio_perez_2026.databinding.item_examen_tareaBinding
+import com.example.tfg_uax_sergio_perez_2026.databinding.ActivityCursoIncidenciasFragmentBinding
+import com.example.tfg_uax_sergio_perez_2026.databinding.ItemExamenTareaBinding
 import kotlinx.coroutines.launch
 
 class CursoIncidenciasFragment : Fragment() {
 
-    private var _binding: FragmentCursoIncidenciaBinding? = null
+    private var _binding: ActivityCursoIncidenciasFragmentBinding? = null
     private val binding get() = _binding!!
     private lateinit var db: AppDatabase
     private var cursoId: Int = -1
     private val incidenciasSeleccionadas = mutableListOf<Incidencia>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        _binding = FragmentCursoIncidenciaBinding.inflate(inflater, container, false)
+        _binding = ActivityCursoIncidenciasFragmentBinding.inflate(inflater, container, false)
         return binding.root
 
     }
@@ -86,6 +86,7 @@ class CursoIncidenciasFragment : Fragment() {
                             fecha = fecha,
                             titulo = titulo,
                             descripcion = descripcion,
+                            tipo = "CURSO",
                             cursoId = cursoId
                         ))
                         refreshIncidencias()
@@ -120,9 +121,9 @@ class CursoIncidenciasFragment : Fragment() {
         private val onClick: (Incidencia) -> Unit,
         private val onCheck: (Incidencia, Boolean) -> Unit)
         : RecyclerView.Adapter<IncidenciaAdapter.ViewHolder>() {
-        class ViewHolder(val binding: item_examen_tareaBinding) : RecyclerView.ViewHolder(binding.root)
+        class ViewHolder(val binding: ItemExamenTareaBinding) : RecyclerView.ViewHolder(binding.root)
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            val b = item_examen_tareaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            val b = ItemExamenTareaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             return ViewHolder(b)
 
         }
@@ -131,9 +132,9 @@ class CursoIncidenciasFragment : Fragment() {
             val item = list[position]
             holder.binding.tvTitulo.text = item.titulo
             holder.binding.tvFecha.text = item.fecha
-            holder.binding.checkBox.setOnCheckedChangeListener(null)
-            holder.binding.checkBox.isChecked = false
-            holder.binding.checkBox.setOnCheckedChangeListener { _, isChecked -> onCheck(item, isChecked)}
+            holder.binding.checkbox.setOnCheckedChangeListener(null)
+            holder.binding.checkbox.isChecked = false
+            holder.binding.checkbox.setOnCheckedChangeListener { _, isChecked -> onCheck(item, isChecked)}
             holder.binding.root.setOnClickListener { onClick(item) }
         }
         override fun getItemCount() = list.size
@@ -141,7 +142,7 @@ class CursoIncidenciasFragment : Fragment() {
 
     companion object {
         private const val ARG_CURSO_ID = "curso_id"
-        fun newInstance(cursoId: Int): CursoIncidenciasFragment().apply {
+        fun newInstance(cursoId: Int)= CursoIncidenciasFragment().apply {
             arguments = Bundle().apply { putInt(ARG_CURSO_ID, cursoId) }
         }
     }

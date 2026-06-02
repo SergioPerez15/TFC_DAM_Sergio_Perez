@@ -16,16 +16,16 @@
         app:titleTextColor="@color/black"/>
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvAñoEscolar"
+        android:id="@+id/rvAnoEscolar"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/btnAñadirAño"
+        app:layout_constraintBottom_toTopOf="@id/btnAnadirAno"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         android:layout_marginBottom="20dp"
         tools:listitem="@android:layout/simple_list_item_1" />
 
     <Button
-        android:id="@+id/btnAñadirAño"
+        android:id="@+id/btnAnadirAno"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Añadir Año Escolar"

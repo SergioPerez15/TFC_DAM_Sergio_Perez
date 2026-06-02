@@ -15,13 +15,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.tfg_uax_sergio_perez_2026.data.AppDatabase
 import com.example.tfg_uax_sergio_perez_2026.data.Tarea
 import com.example.tfg_uax_sergio_perez_2026.data.TareaAlumno
-import com.example.tfg_uax_sergio_perez_2026.databinding.FragmentCursoTareasBinding
+import com.example.tfg_uax_sergio_perez_2026.databinding.ActivityCursoTareasFragmentBinding
 import com.example.tfg_uax_sergio_perez_2026.databinding.ItemExamenTareaBinding
 import kotlinx.coroutines.launch
 
 class CursoTareasFragment : Fragment() {
 
-    private var _binding: FragmentCursoTareasBinding? = null
+    private var _binding: ActivityCursoTareasFragmentBinding? = null
     private val binding get() = _binding!!
     private lateinit var db: AppDatabase
     private var cursoId: Int = -1
@@ -32,7 +32,7 @@ class CursoTareasFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        _binding = FragmentCursoTareasBinding.inflate(inflater, container, false)
+        _binding = ActivityCursoTareasFragmentBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -53,7 +53,7 @@ class CursoTareasFragment : Fragment() {
     //Carga lista de tareas desde la base de datos
 
     private fun refreshTareas() {
-        lifecycleScope - launch {
+        lifecycleScope.launch {
             val tareas = db.appDao().getTareasByCursoId(cursoId)
             binding.rvTareas.adapter = TareaAdapter(tareas, { tarea ->
 
@@ -110,7 +110,7 @@ class CursoTareasFragment : Fragment() {
                                 TareaAlumno(
                                     alumnoId = alumno.id,
                                     tareaId = tareaId.toInt(),
-                                    completed = false
+                                    completada = false
                                 )
                             )
                         }
@@ -157,9 +157,9 @@ class CursoTareasFragment : Fragment() {
             val tarea = tareas[position]
             holder.binding.tvTitulo.text = tarea.titulo
             holder.binding.tvFecha.text = tarea.fecha
-            holder.binding.checkBox.setOncheckedChangeListerner(null)
-            holder.binding.checkBox.isChecked = false
-            holder.binding.checkBox.setOncheckedChangeListener { _, isChecked ->
+            holder.binding.checkbox.setOnCheckedChangeListener(null)
+            holder.binding.checkbox.isChecked = false
+            holder.binding.checkbox.setOnCheckedChangeListener { _, isChecked ->
                 onCheck(
                     tarea,
                     isChecked
@@ -173,8 +173,8 @@ class CursoTareasFragment : Fragment() {
 
     companion object {
         private const val ARG_CURSO_ID = "curso_id"
-        fun newInstance(cursoId: Int): CursoTareasFragment().apply
-        {
+        fun newInstance(cursoId: Int)= CursoTareasFragment().apply{
+
             arguments = Bundle().apply { putInt(ARG_CURSO_ID, cursoId) }
         }
     }

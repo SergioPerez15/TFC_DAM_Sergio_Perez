@@ -16,7 +16,7 @@
             android:hint="Asignatura"/>
 
         <EditText
-            android:id="@+id/Descripión"
+            android:id="@+id/Descripcion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Descripción"

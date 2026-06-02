@@ -3,24 +3,21 @@ package com.example.tfg_uax_sergio_perez_2026
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
 import android.view.Menu
+import android.view.MenuItem
 import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.tfg_uax_sergio_perez_2026.data.*
-import com.example.tfg_uax_sergio_perez_2026.databinding.ActivityMainBinding
+import com.example.tfg_uax_sergio_perez_2026.databinding.ActivityHomeBinding
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
-
-
 class HomeActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityMainBinding
+    private lateinit var binding: ActivityHomeBinding
     private lateinit var db: AppDatabase
     private lateinit var auth: FirebaseAuth
     private var adapter: HomeAdapter? = null
@@ -28,9 +25,8 @@ class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        binding = ActivityMainBinding.inflate(layoutInflater)
+        binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
 
         setSupportActionBar(binding.toolbar)
         auth = FirebaseAuth.getInstance()
@@ -40,65 +36,63 @@ class HomeActivity : AppCompatActivity() {
         supportActionBar?.title = "Verónica"
         supportActionBar?.subtitle = currentUser?.email
 
-        setuprecyclerView()
+        setupRecyclerView()
 
-        binding.btnAñadirAño.setOnClickListener {
+        binding.btnAnadirAno.setOnClickListener {
             showAddAñoDialog()
         }
         refreshData()
     }
-    private fun setupRecyclerView(){
-        binding.rvAñoEscolar.layoutManager = LinearLayoutManager(this)
+
+    private fun setupRecyclerView() {
+        binding.rvAnoEscolar.layoutManager = LinearLayoutManager(this)
     }
 
-    private fun refreshData(){
+    private fun refreshData() {
         lifecycleScope.launch {
-            val years = db.appDao().getAñoEscolarByUserId(auth.currentUser?.uid ?: "")
+            val years = db.appDao().getAnoEscolarByUserId(auth.currentUser?.uid ?: "")
             val treeItems = mutableListOf<TreeItem>()
 
-            for (año in años) {
-                treeItems.add(TreeItem.AñoItem(año))
+            for (year in years) {
+                treeItems.add(TreeItem.AnoItem(year))
 
-                val colegios = db.appDao().getColegiosByAñoId(año.id)
+                val colegios = db.appDao().getColegiosByAnoId(year.id)
                 for (colegio in colegios) {
-                    treeItems.add(TreeItem.ColegioItem(colegio, año.id))
+                    treeItems.add(TreeItem.ColegioItem(colegio, year.id))
 
                     val cursos = db.appDao().getCursosByColegioId(colegio.id)
                     for (curso in cursos) {
                         treeItems.add(TreeItem.CursoItem(curso, colegio.id))
                     }
                 }
-
             }
+
+            adapter = HomeAdapter(treeItems,
+                onAnoClick = { /* Implementar si es necesario */ },
+                onColegioClick = { /* Implementar si es necesario */ },
+                onCursoClick = { curso ->
+                    val intent = Intent(this@HomeActivity, CursoActivity::class.java)
+                    intent.putExtra("cursoId", curso.id)
+                    startActivity(intent)
+                },
+                onAddColegio = { anoId -> showAddColegioDialog(anoId) },
+                onAddCurso = { colegioId -> showAddCursoDialog(colegioId) }
+            )
+            binding.rvAnoEscolar.adapter = adapter
         }
-
-        adapter = HomeAdapter(treeItems,
-            onAñoClick = { año ->},
-            onColegioClick = { colegio ->},
-            onCursoClick = { curso ->
-
-                val intent = Intent(this@HomeActivity, CursoActivity::class.java)
-                intent.putExtra("cursoId", curso.id)
-                startActivity(intent)
-            },
-            onAñadirColegioClick = { añoId -> showAddColegioDialog(añoId) },
-            onAddCursoClick = { colegioId -> showAddCursoDialog(colegioId) }
-
-        )
-        binding.rvAñoEscolar.adapter = adapter
     }
 
     private fun showAddAñoDialog() {
         val input = EditText(this)
-        input.hint = "Ej: 2025 - 2026")
+        input.hint = "Ej: 2025 - 2026"
         AlertDialog.Builder(this)
             .setTitle("Añadir Año Escolar")
             .setView(input)
             .setPositiveButton("Guardar") { _, _ ->
                 val text = input.text.toString()
-                if(text.isNotEmpty()){
+                if (text.isNotEmpty()) {
                     lifecycleScope.launch {
-                        db.appDao().insertAñoEscolar(AñoEscolar(año = text, userId = auth.currentUser?.uid ?: ""))
+                        db.appDao().insertAnoEscolar(AnoEscolar(ano = text, userId = auth.currentUser?.uid ?: ""))
                         refreshData()
                     }
                 }
@@ -106,17 +100,18 @@ class HomeActivity : AppCompatActivity() {
             .setNegativeButton("Cancelar", null)
             .show()
     }
+
     private fun showAddColegioDialog(añoId: Int) {
         val input = EditText(this)
-        input.hint = "Nombre del Centrto"
+        input.hint = "Nombre del Centro"
         AlertDialog.Builder(this)
             .setTitle("Nuevo Centro Escolar")
             .setView(input)
             .setPositiveButton("Guardar") { _, _ ->
                 val text = input.text.toString()
                 if (text.isNotEmpty()) {
-                    lifecycleScope, launch{
-                        db.appDao().insertColegio(Colegio(nombre = text, añoId = añoId))
+                    lifecycleScope.launch {
+                        db.appDao().insertColegio(Colegio(nombre = text, anoId = añoId))
                         refreshData()
                     }
                 }
@@ -127,23 +122,21 @@ class HomeActivity : AppCompatActivity() {
 
     private fun showAddCursoDialog(colegioId: Int) {
         val input = EditText(this)
-        input.hint = "Nombew del Curso"
+        input.hint = "Nombre del Curso"
         AlertDialog.Builder(this)
             .setTitle("Nuevo Curso")
             .setView(input)
             .setPositiveButton("Guardar") { _, _ ->
                 val text = input.text.toString()
-                if (text.isNotEmpty()){
+                if (text.isNotEmpty()) {
                     lifecycleScope.launch {
-                        db.appDao().insertCurso(Curso(nombe= text, colegioId = colegioId))
+                        db.appDao().insertCurso(Curso(nombre = text, colegioId = colegioId))
                         refreshData()
                     }
                 }
             }
             .setNegativeButton("Cancelar", null)
             .show()
-
-
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -152,7 +145,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId){
+        return when (item.itemId) {
             R.id.action_logout -> {
                 auth.signOut()
                 startActivity(Intent(this, MainActivity::class.java))
@@ -160,28 +153,28 @@ class HomeActivity : AppCompatActivity() {
                 true
             }
             R.id.action_ayuda -> {
-                showSimpleDialog("Info", "Para cualquier consulta osbre la aplicación escribir un correo electrónico a: s.perezluis15@gmail.com")
+                showSimpleDialog("Info", "Para cualquier consulta sobre la aplicación escribir un correo electrónico a: s.perezluis15@gmail.com")
                 true
             }
             R.id.action_info -> {
-                showSimpleDialog("Info", "Aplicación Verónica, Proyecto intermodular de Desarrollo de aplicaciones multiplataforma por Sergio Pérez Luis para Universidad Alfonso X el Sabio")
+                showSimpleDialog("Info", "Aplicación Verónica, Proyecto intermodular...")
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
     }
-    private fun showSimpleDialog(title: String, message: String){
+
+    private fun showSimpleDialog(title: String, message: String) {
         AlertDialog.Builder(this)
             .setTitle(title)
             .setMessage(message)
             .setPositiveButton("Cerrar", null)
             .show()
     }
-
 }
 
 sealed class TreeItem {
-    data class AñoItem(val año: AñoEscolar) : TreeItem()
+    data class AnoItem(val ano: AnoEscolar) : TreeItem()
     data class ColegioItem(val colegio: Colegio, val añoId: Int) : TreeItem()
     data class CursoItem(val curso: Curso, val colegioId: Int) : TreeItem()
 }

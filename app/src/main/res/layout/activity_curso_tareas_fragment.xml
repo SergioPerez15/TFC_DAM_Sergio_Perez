@@ -32,6 +32,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="4dp"
+            android:backgroundTint="@color/botones"
+            android:textColor="@color/black"
             android:text="Nueva tarea"/>
         <Button
             android:id="@+id/btnEliminar"
@@ -39,6 +41,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="4dp"
+            android:backgroundTint="@color/botones"
+            android:textColor="@color/black"
             android:text="Eliminar"/>
 
     </LinearLayout>

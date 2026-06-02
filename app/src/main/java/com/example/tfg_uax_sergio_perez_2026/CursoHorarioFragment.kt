@@ -8,13 +8,13 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.tfg_uax_sergio_perez_2026.data.AppDatabase
 import com.example.tfg_uax_sergio_perez_2026.data.Curso
-import com.example.tfg_uax_sergio_perez_2026.databinding.FragmentCursoHorario
+import com.example.tfg_uax_sergio_perez_2026.databinding.ActivityCursoHorarioFragmentBinding
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 class CursoHorarioFragment : Fragment() {
 
-    private var _binding: FragmentCursoHorarioBinding? = null
+    private var _binding: ActivityCursoHorarioFragmentBinding? = null
 
     private val binding get() = _binding!!
 
@@ -26,7 +26,7 @@ class CursoHorarioFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         // Infla el layuout especifico del horario
-        _binding = FragmentCursoHorarioBinding.inflate(inflater, container, false)
+        _binding = ActivityCursoHorarioFragmentBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -51,7 +51,7 @@ class CursoHorarioFragment : Fragment() {
             currentCurso?.let {
                 binding.campoLunes.setText(it.horarioLunes)
                 binding.campoMartes.setText(it.horarioMartes)
-                binding.campoMiércoles.setText(it.horarioMiércoles)
+                binding.campoMiercoles.setText(it.horarioMiercoles)
                 binding.campoJueves.setText(it.horarioJueves)
             }
         }
@@ -64,8 +64,9 @@ class CursoHorarioFragment : Fragment() {
             val updatedCurso = it.copy(
                 horarioLunes = binding.campoLunes.text.toString(),
                 horarioMartes = binding.campoMartes.text.toString(),
-                horarioMiércoles = binding.campoMiércoles.text.toString(),
+                horarioMiercoles = binding.campoMiercoles.text.toString(),
                 horarioJueves = binding.campoJueves.text.toString(),
+                horarioViernes = binding.campoViernes.text.toString()
             )
             lifecycleScope.launch {
                 db.appDao().updateCurso(updatedCurso)
@@ -82,7 +83,7 @@ class CursoHorarioFragment : Fragment() {
 
     companion object{
     private const val ARG_CURSO_ID = "curso_id"
-        fun newInstance(cursoId: Int): CursoHorarioFragment().apply {
+        fun newInstance(cursoId: Int)= CursoHorarioFragment().apply {
             arguments = Bundle().apply { putInt(ARG_CURSO_ID, cursoId) }
         }
     }

@@ -4,5 +4,6 @@
     <color name="white">#FFFFFFFF</color>
     <color name="barra_superior">#cb997e</color>
     <color name="botones">#ddbea9</color>
-    <color name="fondo_texto">#b7b7a4</color>
+    <color name="fondo_texto">#CBD6CC</color>
+    <color name="fondo_blanco">#FFFAF5</color>
 </resources>

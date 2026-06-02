@@ -8,21 +8,21 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.tfg_uax_sergio_perez_2026.data.AppDatabase
 import com.example.tfg_uax_sergio_perez_2026.data.Curso
-import com.example.tfg_uax_sergio_perez_2026.databinding.FragmentCursoDetallesBinding
+import com.example.tfg_uax_sergio_perez_2026.databinding.ActivityCursoDetallesFragmentBinding
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 
 class CursoDetallesFragment : Fragment() {
 
-    private var _binding: FragmentCursoDetallesBinding? = null
+    private var _binding: ActivityCursoDetallesFragmentBinding? = null
     private val binding get() = _binding!!
     private lateinit var db: AppDatabase
     private var cursoId: Int = -1
     private var currentCurso: Curso? = null
 
-    override fun onCrreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        _binding = FragmentCursoDetallesBinding.inflate(inflater, container, false)
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        _binding = ActivityCursoDetallesFragmentBinding.inflate(inflater, container, false)
         return binding.root
 
         }
@@ -45,10 +45,10 @@ class CursoDetallesFragment : Fragment() {
         lifecycleScope.launch {
             currentCurso = db.appDao().getCursoById(cursoId)
             currentCurso?.let {
-                binding.asignatura.setText(it.asignatura)
-                binding.descripcion.setText(it.descripcion)
-                binding.tutor.setText(it.tutor)
-                binding.telefonoTutor.setText(it.telefonoTutor)
+                binding.Asignatura.setText(it.asignatura)
+                binding.Descripcion.setText(it.descripcion)
+                binding.Tutor.setText(it.tutor)
+                binding.TelefonoTutor.setText(it.telefonoTutor)
             }
         }
     }
@@ -58,10 +58,10 @@ class CursoDetallesFragment : Fragment() {
     private fun saveCursoData(){
         currentCurso?.let {
             val updatedCurso = it.copy(
-                asignatura = binding.asignatura.text.toString(),
-                descripcion = binding.descripcion.text.toString(),
-                tutor = binding.tutor.text.toString(),
-                telefonoTutor = binding.telefonoTutor.text.toString()
+                asignatura = binding.Asignatura.text.toString(),
+                descripcion = binding.Descripcion.text.toString(),
+                tutor = binding.Tutor.text.toString(),
+                telefonoTutor = binding.TelefonoTutor.text.toString()
 
             )
             lifecycleScope.launch {
@@ -79,8 +79,8 @@ class CursoDetallesFragment : Fragment() {
     companion object{
         private const val ARG_CURSO_ID = "curso_id"
         // método estático para crear una nueva instancia del fragmento con parámetros
-        fun newInstance(cursoId: Int): CursoDetallesFragment().apply {
-            arguments = Bundle().apply {putLong(ARG_CURSO_ID, cursoId )}
+        fun newInstance(cursoId: Int) = CursoDetallesFragment().apply {
+            arguments = Bundle().apply {putInt(ARG_CURSO_ID, cursoId )}
         }
     }
     }

@@ -46,7 +46,7 @@ class CursoActivity : AppCompatActivity() {
             val curso = db.appDao().getCursoById(cursoId)
             curso?.let {
                 binding.rvNombreCurso.text = it.nombre
-                binding.rvAñoEscolar.text = it.nombre
+                binding.rvAnoEscolar.text = it.nombre
                 binding.rvNombreColegio.text = it.nombre
 
                 supportActionBar?.title = "curso: ${it.nombre}"
@@ -74,7 +74,7 @@ class CursoActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId){
             R.id.action_logout -> {
-                auth.signOut()
+                FirebaseAuth.getInstance().signOut()
                 startActivity(Intent(this, MainActivity::class.java))
                 finish()
                 true
@@ -102,10 +102,10 @@ class CursoActivity : AppCompatActivity() {
 //Adaptador de Fragments para el curso
 //Crea una instancia de cada Fragment segun la posicion de la pestaña seleccionada
 
-class CoursePagerAdapter(activity: AppCompatActivity, private val cursoId: Int) : FragmentStateAdapter(activity) {
+class CursoPagerAdapter(activity: AppCompatActivity, private val cursoId: Int) : FragmentStateAdapter(activity) {
     override fun getItemCount(): Int = 7
 
-    override fun createFragment(position: Int) Fragment{
+    override fun createFragment(position: Int): Fragment{
         return when (position) {
             0 -> CursoDetallesFragment.newInstance(cursoId)
             1 -> CursoAlumnosFragment.newInstance(cursoId)

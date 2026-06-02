@@ -34,7 +34,7 @@
             android:text="Miércoles"
             android:textStyle="bold"/>
         <EditText
-            android:id="@+id/campoMiércoles"
+            android:id="@+id/campoMiercoles"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Ej: 12:00 - 13:00"/>

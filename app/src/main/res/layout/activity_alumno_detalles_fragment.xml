@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/etNombreAlumno"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre"/>
+        <EditText
+            android:id="@+id/etDatos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Datos de interés"
+            android:minLines="2"/>
+        <EditText
+            android:id="@+id/etPadre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Padre"/>
+        <EditText
+            android:id="@+id/etMadre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Madre"/>
+        <EditText
+            android:id="@+id/etMetodoContacto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Método de contacto"/>
+        <EditText
+            android:id="@+id/etTelefonoPadres"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Teléfono de los padres"
+            android:inputType="phone"/>
+        <EditText
+            android:id="@+id/etEmailPadres"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="e-mail de los padres"
+            android:inputType="textEmailAddress"/>
+
+        <Button
+            android:id="@+id/btnGuardar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar Cambios"
+            android:backgroundTint="@color/botones"
+            android:textColor="@color/black"/>
+
+    </LinearLayout>
+
+</ScrollView>

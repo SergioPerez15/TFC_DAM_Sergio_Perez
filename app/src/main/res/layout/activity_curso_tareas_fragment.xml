@@ -18,6 +18,7 @@
         tools:listitem="@layout/item_examen_tarea"/>
 
     <LinearLayout
+        android:id="@+id/contenedorBotones"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -46,6 +47,5 @@
             android:text="Eliminar"/>
 
     </LinearLayout>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

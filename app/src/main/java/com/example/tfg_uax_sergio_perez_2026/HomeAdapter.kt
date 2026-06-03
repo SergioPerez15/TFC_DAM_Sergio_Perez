@@ -44,7 +44,7 @@ class HomeAdapter (
             }
 
             is TreeItem.ColegioItem -> {
-                binding.tvNombre.text = "🏫 " + item.colegio.nombre
+                binding.tvNombre.text = "    🏫 " + item.colegio.nombre
                 binding.tvNombre.setPadding(0, 8, 8, 8)
                 binding.btnAddChild.visibility = View.VISIBLE
                 binding.btnAddChild.text = "+ Curso"
@@ -53,7 +53,7 @@ class HomeAdapter (
             }
 
             is TreeItem.CursoItem -> {
-                binding.tvNombre.text = "📖 " + item.curso.nombre
+                binding.tvNombre.text = "        📖 " + item.curso.nombre
                 binding.tvNombre.setPadding(0, 8, 8, 8)
                 binding.btnAddChild.visibility = View.GONE
                 binding.root.setOnClickListener { onCursoClick(item.curso) }

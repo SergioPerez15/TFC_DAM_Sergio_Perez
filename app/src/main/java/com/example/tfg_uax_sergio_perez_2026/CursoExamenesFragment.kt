@@ -25,13 +25,10 @@ class CursoExamenesFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var db: AppDatabase
     private var cursoId: Int = -1
-    private val examenesSeleccionados = mutableListOf<Examen>()
+    // Usamos un Set para gestionar las selecciones de forma única
+    private val examenesSeleccionados = mutableSetOf<Examen>()
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = ActivityCursoExamenesFragmentBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -43,37 +40,24 @@ class CursoExamenesFragment : Fragment() {
 
         binding.rvExamenes.layoutManager = LinearLayoutManager(requireContext())
 
-        //botón para abrir el dialogo de creación de examen
         binding.btnAnadirExamen.setOnClickListener { showAddExamenDialog() }
-
-        //botón para borrar los examenes seleccionados
         binding.btnEliminarExamen.setOnClickListener { deleteSelectedExamenes() }
 
         refreshExams()
-
-
     }
-
-    //Actualiza la lista de examenes desde la ase de datos
 
     private fun refreshExams() {
         lifecycleScope.launch {
             val examenes = db.appDao().getExamenesByCursoId(cursoId)
-            binding.rvExamenes.adapter = ExamenAdapter(examenes, { examen ->
+            binding.rvExamenes.adapter = ExamenAdapter(examenes, examenesSeleccionados, { examen ->
                 val intent = Intent(requireContext(), ExamenActivity::class.java)
                 intent.putExtra("EXAMEN_ID", examen.id)
                 startActivity(intent)
             }, { examen, isChecked ->
-                //gestiona la lista de seleccionados para borrar
-                if (isChecked) examenesSeleccionados.add(examen) else examenesSeleccionados.remove(
-                    examen
-                )
-
+                if (isChecked) examenesSeleccionados.add(examen) else examenesSeleccionados.remove(examen)
             })
         }
     }
-
-    // Muestra un dialogo para crear un examen y lo sincroniza con todos los alumnos
 
     private fun showAddExamenDialog() {
         val context = requireContext()
@@ -84,7 +68,9 @@ class CursoExamenesFragment : Fragment() {
         val inputFecha = EditText(context).apply { hint = "Fecha (dd/mm/aaaa)" }
         val inputTitulo = EditText(context).apply { hint = "Título" }
         val inputDescripcion = EditText(context).apply { hint = "Descripción" }
-        layout.addView(inputFecha); layout.addView(inputTitulo); layout.addView(inputDescripcion)
+        layout.addView(inputFecha)
+        layout.addView(inputTitulo)
+        layout.addView(inputDescripcion)
 
         AlertDialog.Builder(context)
             .setTitle("Añadir Examen")
@@ -95,59 +81,45 @@ class CursoExamenesFragment : Fragment() {
                 val descripcion = inputDescripcion.text.toString()
                 if (titulo.isNotEmpty()) {
                     lifecycleScope.launch {
-                        // Inserta el examen general del curso
                         val examenId = db.appDao().insertExamen(
-                            Examen(
-                                cursoId = cursoId,
-                                fecha = fecha,
-                                titulo = titulo,
-                                descripcion = descripcion
-                            )
+                            Examen(cursoId = cursoId, fecha = fecha, titulo = titulo, descripcion = descripcion)
                         )
-
-                        //Busca todos los alumnos de este curso
                         val alumnos = db.appDao().getAlumnosByCursoId(cursoId)
-
-                        // asigna este nuevo examen a cada alumno
                         alumnos.forEach { alumno ->
                             db.appDao().insertExamenAlumno(
-                                ExamenAlumno(
-                                    alumnoId = alumno.id,
-                                    examenId = examenId.toInt()
-                                )
+                                ExamenAlumno(alumnoId = alumno.id, examenId = examenId.toInt(), nota = 0.0)
                             )
                         }
                         refreshExams()
                     }
                 }
-
             }
             .setNegativeButton("Cancelar", null)
             .show()
     }
 
-    //Elimina de la base de datos los examenes seleccionados
     private fun deleteSelectedExamenes() {
         lifecycleScope.launch {
-            examenesSeleccionados.forEach {db.appDao().deleteExamen(it)}
+            examenesSeleccionados.forEach { db.appDao().deleteExamen(it) }
             examenesSeleccionados.clear()
             refreshExams()
         }
     }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
 
-    //Adaptador para la lista de examenes con gestion de checkboxes
-
     class ExamenAdapter(
         private val examenes: List<Examen>,
+        private val selectedItems: Set<Examen>,
         private val onClick: (Examen) -> Unit,
-        private val onCheck: (Examen, Boolean) -> Unit)
-        : RecyclerView.Adapter<ExamenAdapter.ViewHolder>(){
+        private val onCheck: (Examen, Boolean) -> Unit
+    ) : RecyclerView.Adapter<ExamenAdapter.ViewHolder>() {
 
-            class ViewHolder(val binding: ItemExamenTareaBinding) : RecyclerView.ViewHolder(binding.root)
+        class ViewHolder(val binding: ItemExamenTareaBinding) : RecyclerView.ViewHolder(binding.root)
+
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
             val b = ItemExamenTareaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             return ViewHolder(b)
@@ -157,20 +129,21 @@ class CursoExamenesFragment : Fragment() {
             val examen = examenes[position]
             holder.binding.tvTitulo.text = examen.titulo
             holder.binding.tvFecha.text = examen.fecha
+            
             holder.binding.checkbox.setOnCheckedChangeListener(null)
-            holder.binding.checkbox.isChecked = false
+            holder.binding.checkbox.isChecked = selectedItems.contains(examen)
+            
             holder.binding.checkbox.setOnCheckedChangeListener { _, isChecked -> onCheck(examen, isChecked) }
             holder.binding.root.setOnClickListener { onClick(examen) }
         }
+
         override fun getItemCount() = examenes.size
+    }
 
-        }
-
-    companion object{
+    companion object {
         private const val ARG_CURSO_ID = "curso_id"
-        fun newInstance(cursoId: Int)= CursoExamenesFragment().apply {
+        fun newInstance(cursoId: Int): CursoExamenesFragment = CursoExamenesFragment().apply {
             arguments = Bundle().apply { putInt(ARG_CURSO_ID, cursoId) }
         }
     }
-
 }

@@ -89,7 +89,7 @@ class AlumnoIncidenciasFragment : Fragment() {
                             fecha = fecha,
                             titulo = titulo,
                             descripcion = descripcion,
-                            tipo = "STUDENT",
+                            tipo = "ALUMNO",
                             alumnoId = alumnoId
                         ))
                         refreshIncidencias()

@@ -44,10 +44,12 @@ class CursoActivity : AppCompatActivity() {
     private fun loadHeaderData() {
         lifecycleScope.launch {
             val curso = db.appDao().getCursoById(cursoId)
+            val colegio = db.appDao().getColegioById(curso?.colegioId ?: -1)
+            val anoEscolar = db.appDao().getAnoEscolarById(colegio?.anoId ?: -1)
             curso?.let {
                 binding.rvNombreCurso.text = it.nombre
-                binding.rvAnoEscolar.text = it.nombre
-                binding.rvNombreColegio.text = it.nombre
+                binding.rvAnoEscolar.text = anoEscolar?.ano
+                binding.rvNombreColegio.text = colegio?.nombre
 
                 supportActionBar?.title = "curso: ${it.nombre}"
             }

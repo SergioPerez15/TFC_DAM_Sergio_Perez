@@ -12,8 +12,33 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/barra_superior"
-        app:layout_constraintTop_toTopOf="parent"
-        app:titleTextColor="@color/black"/>
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvToolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Verónica"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvToolbarSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="email@ejemplo.com"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                android:alpha="0.7" />
+        </LinearLayout>
+
+    </androidx.appcompat.widget.Toolbar>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvAnoEscolar"
@@ -21,18 +46,21 @@
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@id/btnAnadirAno"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="16dp"
         tools:listitem="@android:layout/simple_list_item_1" />
 
     <Button
         android:id="@+id/btnAnadirAno"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Añadir Año Escolar"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_margin="25dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="24dp"
         android:backgroundTint="@color/botones"
         android:textColor="@color/black"/>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

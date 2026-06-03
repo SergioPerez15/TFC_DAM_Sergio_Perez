@@ -31,7 +31,7 @@ class CursoDetallesFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         db = AppDatabase.getDatabase(requireContext())
         //Recupera el ID del curso desde los argumentos del fragment
-        cursoId = arguments?.getInt("cursoId") ?: -1
+        cursoId = arguments?.getInt("curso_id") ?: -1
         loadCursoData()
         binding.btnGuardar.setOnClickListener {
             saveCursoData()

@@ -8,6 +8,8 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.tfg_uax_sergio_perez_2026.data.*
@@ -28,18 +30,27 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
         setSupportActionBar(binding.toolbar)
         auth = FirebaseAuth.getInstance()
         db = AppDatabase.getDatabase(this)
 
         val currentUser = auth.currentUser
-        supportActionBar?.title = "Verónica"
-        supportActionBar?.subtitle = currentUser?.email
+        
+        // Configuramos el diseño personalizado de la Toolbar
+        supportActionBar?.setDisplayShowTitleEnabled(false)
+        binding.tvToolbarTitle.text = "Verónica"
+        binding.tvToolbarSubtitle.text = currentUser?.email ?: "Sin sesión"
 
         setupRecyclerView()
 
         binding.btnAnadirAno.setOnClickListener {
-            showAddAñoDialog()
+            showAddAnioDialog()
         }
         refreshData()
     }
@@ -68,8 +79,8 @@ class HomeActivity : AppCompatActivity() {
             }
 
             adapter = HomeAdapter(treeItems,
-                onAnoClick = { /* Implementar si es necesario */ },
-                onColegioClick = { /* Implementar si es necesario */ },
+                onAnoClick = { /* Opcional */ },
+                onColegioClick = { /* Opcional */ },
                 onCursoClick = { curso ->
                     val intent = Intent(this@HomeActivity, CursoActivity::class.java)
                     intent.putExtra("cursoId", curso.id)
@@ -82,7 +93,7 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
-    private fun showAddAñoDialog() {
+    private fun showAddAnioDialog() {
         val input = EditText(this)
         input.hint = "Ej: 2025 - 2026"
         AlertDialog.Builder(this)
@@ -101,7 +112,7 @@ class HomeActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun showAddColegioDialog(añoId: Int) {
+    private fun showAddColegioDialog(anoId: Int) {
         val input = EditText(this)
         input.hint = "Nombre del Centro"
         AlertDialog.Builder(this)
@@ -111,7 +122,7 @@ class HomeActivity : AppCompatActivity() {
                 val text = input.text.toString()
                 if (text.isNotEmpty()) {
                     lifecycleScope.launch {
-                        db.appDao().insertColegio(Colegio(nombre = text, anoId = añoId))
+                        db.appDao().insertColegio(Colegio(nombre = text, anoId = anoId))
                         refreshData()
                     }
                 }
@@ -153,11 +164,11 @@ class HomeActivity : AppCompatActivity() {
                 true
             }
             R.id.action_ayuda -> {
-                showSimpleDialog("Info", "Para cualquier consulta sobre la aplicación escribir un correo electrónico a: s.perezluis15@gmail.com")
+                showSimpleDialog("Info", "Contacto: s.perezluis15@gmail.com")
                 true
             }
             R.id.action_info -> {
-                showSimpleDialog("Info", "Aplicación Verónica, Proyecto intermodular...")
+                showSimpleDialog("Info", "TFG Sergio Pérez - UAX")
                 true
             }
             else -> super.onOptionsItemSelected(item)
@@ -175,6 +186,6 @@ class HomeActivity : AppCompatActivity() {
 
 sealed class TreeItem {
     data class AnoItem(val ano: AnoEscolar) : TreeItem()
-    data class ColegioItem(val colegio: Colegio, val añoId: Int) : TreeItem()
+    data class ColegioItem(val colegio: Colegio, val anoId: Int) : TreeItem()
     data class CursoItem(val curso: Curso, val colegioId: Int) : TreeItem()
 }

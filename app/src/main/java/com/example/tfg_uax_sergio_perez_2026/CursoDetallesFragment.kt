@@ -30,7 +30,7 @@ class CursoDetallesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         db = AppDatabase.getDatabase(requireContext())
-        //Recupera el ID del curso desde los argumentos del fragment
+        //Recupera el ID del curso
         cursoId = arguments?.getInt("curso_id") ?: -1
         loadCursoData()
         binding.btnGuardar.setOnClickListener {

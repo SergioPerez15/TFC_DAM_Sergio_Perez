@@ -3,7 +3,6 @@ package com.example.tfg_uax_sergio_perez_2026
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.content.Intent
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -12,7 +11,6 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.example.tfg_uax_sergio_perez_2026.data.AppDatabase
 import com.example.tfg_uax_sergio_perez_2026.databinding.ActivityAlumnoBinding
 import com.google.android.material.tabs.TabLayoutMediator
-import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 class AlumnoActivity : AppCompatActivity() {

@@ -65,7 +65,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun irAHome() {
-        // NOTA: Debes crear la clase HomeActivity para que esta línea no dé error
         val intent = Intent(this, HomeActivity::class.java)
         startActivity(intent)
         finish()

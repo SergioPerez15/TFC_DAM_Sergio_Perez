@@ -25,7 +25,7 @@ class CursoTareasFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var db: AppDatabase
     private var cursoId: Int = -1
-    // Usamos un Set para gestionar las selecciones de forma única y evitar duplicados al hacer scroll
+
     private val tareasSeleccionadas = mutableSetOf<Tarea>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -133,9 +133,9 @@ class CursoTareasFragment : Fragment() {
             holder.binding.tvTitulo.text = tarea.titulo
             holder.binding.tvFecha.text = tarea.fecha
             
-            // Importante: resetear el listener antes de cambiar el estado visual
+
             holder.binding.checkbox.setOnCheckedChangeListener(null)
-            // Marcamos el checkbox basándonos en si la tarea está en el conjunto de seleccionadas
+
             holder.binding.checkbox.isChecked = selectedItems.contains(tarea)
             
             holder.binding.checkbox.setOnCheckedChangeListener { _, isChecked ->

@@ -105,14 +105,14 @@ class AlumnoExamenesFragment : Fragment() {
             holder.binding.tvTituloExamen.text = examen?.titulo ?: "Examen"
             holder.binding.tvFechaExamen.text = examen?.fecha ?: ""
 
-            // Limpiamos los listeners anteriores para evitar problemas de reciclaje
+
             holder.binding.etNota.removeTextChangedListener(holder.notaWatcher)
             holder.binding.etValor.removeTextChangedListener(holder.valorWatcher)
 
             holder.binding.etNota.setText(current.nota.toString())
             holder.binding.etValor.setText(current.valor.toString())
 
-            // Creamos nuevos watchers para actualizar la lista en tiempo real
+            // Watcher para actualizar la lista en tiempo real
             holder.notaWatcher = object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}

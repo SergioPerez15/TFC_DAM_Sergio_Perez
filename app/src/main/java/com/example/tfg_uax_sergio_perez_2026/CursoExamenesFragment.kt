@@ -25,7 +25,7 @@ class CursoExamenesFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var db: AppDatabase
     private var cursoId: Int = -1
-    // Usamos un Set para gestionar las selecciones de forma única
+
     private val examenesSeleccionados = mutableSetOf<Examen>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {

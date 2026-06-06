@@ -115,15 +115,14 @@ class CursoAlumnosFragment : Fragment(){
     class AlumnoAdapter(private val alumnos: List<Alumno>, private val onClick: (Alumno) -> Unit) :
         RecyclerView.Adapter<AlumnoAdapter.ViewHolder>() {
 
-        // Corregido: Nombre en Mayúscula (ViewHolder)
+
         class ViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
-            // Es mejor referenciar el TextView por ID si existe
+
             val nombreTextView: android.widget.TextView = view.findViewById(android.R.id.text1)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            // Nota: Asegúrate de que R.layout.item_alumno existe,
-            // si no, usa android.R.layout.simple_list_item_1 para probar.
+
             val v = LayoutInflater.from(parent.context).inflate(android.R.layout.simple_list_item_1, parent, false)
             return ViewHolder(v)
         }

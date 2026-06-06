@@ -42,7 +42,7 @@ class HomeActivity : AppCompatActivity() {
 
         val currentUser = auth.currentUser
         
-        // Configuramos el diseño personalizado de la Toolbar
+        // Diseño personalizado del Toolbar
         supportActionBar?.setDisplayShowTitleEnabled(false)
         binding.tvToolbarTitle.text = "Verónica"
         binding.tvToolbarSubtitle.text = currentUser?.email ?: "Sin sesión"
@@ -50,7 +50,7 @@ class HomeActivity : AppCompatActivity() {
         setupRecyclerView()
 
         binding.btnAnadirAno.setOnClickListener {
-            showAddAnioDialog()
+            showAddAnoDialog()
         }
         refreshData()
     }
@@ -93,7 +93,7 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
-    private fun showAddAnioDialog() {
+    private fun showAddAnoDialog() {
         val input = EditText(this)
         input.hint = "Ej: 2025 - 2026"
         AlertDialog.Builder(this)
@@ -149,7 +149,7 @@ class HomeActivity : AppCompatActivity() {
             .setNegativeButton("Cancelar", null)
             .show()
     }
-
+    // Infla el menu
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
         return true
@@ -164,11 +164,11 @@ class HomeActivity : AppCompatActivity() {
                 true
             }
             R.id.action_ayuda -> {
-                showSimpleDialog("Info", "Contacto: s.perezluis15@gmail.com")
+                showSimpleDialog("Ayuda", "Para cualquier consulta osbre la aplicación escribir un correo electrónico a: s.perezluis15@gmail.com")
                 true
             }
             R.id.action_info -> {
-                showSimpleDialog("Info", "TFG Sergio Pérez - UAX")
+                showSimpleDialog("Info", "Aplicación Verónica, Proyecto intermodular de Desarrollo de aplicaciones multiplataforma por Sergio Pérez Luis para Universidad Alfonso X el Sabio")
                 true
             }
             else -> super.onOptionsItemSelected(item)

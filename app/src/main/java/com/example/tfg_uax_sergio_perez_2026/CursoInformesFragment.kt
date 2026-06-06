@@ -62,7 +62,7 @@ class CursoInformesFragment : Fragment() {
             stringBuilder.append("========================================\n\n")
             stringBuilder.append("Curso: ${curso?.nombre}\n")
             stringBuilder.append("Fecha: ${SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date())}\n\n")
-
+            //Recorre la lista de incidencias y las añade
             for (inc in incidencias) {
                 stringBuilder.append("Fecha: ${inc.fecha}\n")
                 stringBuilder.append("Título: ${inc.titulo}\n")

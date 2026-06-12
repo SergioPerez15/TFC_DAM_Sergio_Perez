@@ -11,7 +11,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TFG_UAX_SERGIO_PEREZ_2026">
-        
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -22,12 +22,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <activity
-            android:name=".AlumnoTareasFragment"
-            android:exported="false" />
-        <activity
-            android:name=".AlumnoInformesFragment"
-            android:exported="false" />
+        <!-- SOLO ACTIVIDADES REALES -->
         <activity
             android:name=".TareaActivity"
             android:exported="false" />
@@ -38,37 +33,7 @@
             android:name=".IncidenciaActivity"
             android:exported="false" />
         <activity
-            android:name=".AlumnoIncidenciasFragment"
-            android:exported="false" />
-        <activity
-            android:name=".AlumnoExamenesFragment"
-            android:exported="false" />
-        <activity
-            android:name=".AlumnoDetallesFragment"
-            android:exported="false" />
-        <activity
             android:name=".AlumnoActivity"
-            android:exported="false" />
-        <activity
-            android:name=".CursoInformesFragment"
-            android:exported="false" />
-        <activity
-            android:name=".CursoIncidenciasFragment"
-            android:exported="false" />
-        <activity
-            android:name=".CursoTareasFragment"
-            android:exported="false" />
-        <activity
-            android:name=".CursoAlumnosFragment"
-            android:exported="false" />
-        <activity
-            android:name=".CursoHorarioFragment"
-            android:exported="false" />
-        <activity
-            android:name=".CursoExamenesFragment"
-            android:exported="false" />
-        <activity
-            android:name=".CursoDetallesFragment"
             android:exported="false" />
         <activity
             android:name=".CursoActivity"
@@ -81,7 +46,6 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

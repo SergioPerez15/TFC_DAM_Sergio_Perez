@@ -34,7 +34,7 @@
             android:layout_marginEnd="4dp"
             android:backgroundTint="@color/botones"
             android:textColor="@color/black"
-            android:text="Añadir Examen"/>
+            android:text="Nuevo Examen"/>
         <Button
             android:id="@+id/btnEliminarExamen"
             android:layout_width="0dp"
@@ -43,7 +43,7 @@
             android:layout_marginStart="4dp"
             android:backgroundTint="@color/botones"
             android:textColor="@color/black"
-            android:text="Eliminar Examen"/>
+            android:text="Eliminar"/>
     </LinearLayout>
 
 
